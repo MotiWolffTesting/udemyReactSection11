@@ -4,17 +4,7 @@ set -e
 # Serve the built application
 echo "Starting server..."
 
-# Use serve to serve the dist directory
-# Default port is 8080 for OpenShift
-PORT=${PORT:-8080}
-
-# Use npx to run serve from node_modules, or fallback to global install
-if [ -f "node_modules/.bin/serve" ]; then
-  exec npx serve -s dist -l ${PORT}
-else
-  # Fallback: install serve globally if not found
-  echo "Installing serve globally..."
-  npm install -g serve
-  exec serve -s dist -l ${PORT}
-fi
+# Use npm start which will run the serve command
+# This ensures consistency with the Node.js builder
+exec npm start
 
